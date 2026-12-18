@@ -1,0 +1,154 @@
+<title>Computational modeling of vision</title>
+<meta name="claude:search" content="A bare-bones course website for a 14-week third-year psychology course on computational modeling of vision and attention. Students read the weekly schedule, each week's topic, models and lab challenge, the 3-hour lab format, assessment and tools. The goal is a pipeline that runs on live video at 30 frames per second. Plain black-on-white HTML with section links and tables, like a classic university course homepage or syllabus page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ccc,#444);--link:light-dark(#0645ad,#8ab4f8);--head:light-dark(#f2f2f2,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding-block:32px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px}
+h2{font-size:24px;margin:40px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+h3{font-size:18px;margin:24px 0 4px}
+p{max-width:70ch}
+a{color:var(--link)}
+.sub{color:var(--mute);margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 0;border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+pre{overflow-x:auto;background:var(--head);padding:10px;font-size:14px}
+code{overflow-wrap:anywhere}
+.week{border-top:1px dotted var(--rule);padding-top:4px}
+.week dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 12px;margin:4px 0}
+.week dt{color:var(--mute)}.week dd{margin:0}
+.top{font-size:14px}
+html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.week dl{grid-template-columns:minmax(0,1fr)}.week dd{margin-bottom:6px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<main>
+<h1>Computational modeling of vision and attention</h1>
+<p class="sub">Psychology, 300 level · 14 weeks · one 3-hour lab per week<br>Course code, term, room and instructor contact to be added.</p>
+
+<nav>
+<a href="#about">About</a>
+<a href="#schedule">Schedule</a>
+<a href="#weeks">Weekly details</a>
+<a href="#lab">Lab format</a>
+<a href="#challenges">Challenges</a>
+<a href="#tools">Tools</a>
+<a href="#assessment">Assessment</a>
+<a href="#next">After this course</a>
+</nav>
+
+<h2 id="about">About the course</h2>
+<p>Each week you build one working piece of a visual system, from ion channels up to an oscillatory, attention-driven "cyborg eye". The class's best models are pooled each week, and by week 14 they form one integrated system, demonstrated on a robot head.</p>
+<p>The course follows the PDP tradition: start with neurons and units, build perceptual models, then add learning, dynamics and control. The signature theme is alpha oscillations and how they gate visual processing and attention.</p>
+<p><b>Every lecture ends in something you build and submit that day.</b></p>
+<p><b>Performance goal:</b> the final system processes live video in real time, at 30 frames per second, from the robot head's camera. That leaves about 33 ms per frame for the whole pipeline, so every weekly model has a speed budget as well as an accuracy target.</p>
+
+<h2 id="schedule">Schedule</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Week</th><th>Topic</th><th>Lab challenge</th></tr></thead>
+<tbody id="sched"></tbody>
+</table>
+</div>
+
+<h2 id="weeks">Weekly details</h2>
+<div id="weekly"></div>
+
+<h2 id="lab">Lab format</h2>
+<p>Each week is one 3-hour lab, run like a Hugging Face challenge. The work happens in class, with a live leaderboard on screen.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>0:00–0:30</td><td>Mini-lecture and release</td><td>The week's model in brief; the challenge, data and scoring rule go live</td></tr>
+<tr><td>0:30–1:45</td><td>Build sprint</td><td>Build with Antigravity; submissions score live; help each other</td></tr>
+<tr><td>1:45–2:00</td><td>Break</td><td>Leaderboard keeps running</td></tr>
+<tr><td>2:00–2:40</td><td>Show and tell</td><td>Leaders and the most interesting approaches present what they have so far</td></tr>
+<tr><td>2:40–3:00</td><td>Pool and preview</td><td>Combine the class's submissions live; preview next week</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="challenges">Weekly challenges</h2>
+<p>Every challenge uses the same contract, so models can be swapped, compared and combined:</p>
+<pre><code>def run(stimulus, params=None) -> dict:
+    """stimulus: the week's input (an image, a current trace, ion concentrations)
+    returns: a dict with the required output keys, e.g. {"edges": array, "confidence": float}"""</code></pre>
+<ol>
+<li><b>Release:</b> challenge, starter template, sample data and scoring rule.</li>
+<li><b>Build:</b> implement and test against the sample.</li>
+<li><b>Submit:</b> push to the course repo; the autograder runs it on held-out data.</li>
+<li><b>Leaderboard:</b> scores update live during class.</li>
+<li><b>Pool:</b> submissions are combined by voting, averaging or selection, and the pooled model becomes next week's starting point.</li>
+</ol>
+<p><b>Richer models are welcome.</b> From week 3 on you may use Hodgkin–Huxley-style units, local reward learning or any other mechanism, as long as your code meets the contract. The leaderboard tests whether the extra detail helps.</p>
+<p><b>Speed budget.</b> Each challenge has a time limit per frame so the pooled pipeline still runs at 30 fps. Submissions over budget still count, but the leaderboard ranks within-budget models first.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Stage</th><th>Weeks</th><th>Budget per frame</th></tr></thead>
+<tbody>
+<tr><td>Photoreceptors and retina</td><td>3–4</td><td>5 ms</td></tr>
+<tr><td>Orientation and contours</td><td>5–6</td><td>8 ms</td></tr>
+<tr><td>Colour</td><td>7</td><td>4 ms</td></tr>
+<tr><td>Classifier on retina and V1 features</td><td>8</td><td>4 ms</td></tr>
+<tr><td>Alpha gate and dynamics</td><td>10–11</td><td>3 ms</td></tr>
+<tr><td>Saliency and alpha-gated attention</td><td>12–13</td><td>5 ms</td></tr>
+<tr><td>Margin for camera, pooling and overhead</td><td></td><td>4 ms</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>33 ms (30 fps)</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="tools">Tools</h2>
+<p>You do not need to know Python going in. You will learn to describe a network precisely, read Python well enough to check it, and direct an AI coding agent to write the code. Everyone uses Google's Antigravity IDE; setup is in week 1.</p>
+<p>Each write-up says what you asked the AI for and how you checked that the code does what your model says.</p>
+<ul>
+<li>Course repository: link to be added</li>
+<li>Live leaderboard: link to be added</li>
+<li>Antigravity setup guide: link to be added</li>
+</ul>
+
+<h2 id="assessment">Assessment</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Component</th><th>Weight</th><th>What counts</th></tr></thead>
+<tbody>
+<tr><td>Weekly challenges (best 11 of 13)</td><td>50%</td><td>Runs on held-out data, follows the contract, short write-up explaining the model and how the code was checked</td></tr>
+<tr><td>Leaderboard and pooling bonus</td><td>5%</td><td>Top scores, or a submission chosen for the pooled class model</td></tr>
+<tr><td>Final project</td><td>30%</td><td>Proposal (week 10), working build, 10-minute presentation (week 14)</td></tr>
+<tr><td>Code review and participation</td><td>15%</td><td>Reviewing two classmates' submissions per block; in-class labs</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Final project:</b> alone or in a pair, improve or add one component of the class system, such as a better contour detector, an alpha-gated attention module, or a new sense for the robot head. It must plug into the shared contract and run in the week 14 demo.</p>
+
+<h2 id="next">After this course</h2>
+<p>Fourth-year courses build on this one: representation of concepts in brains and language models, the computational neuroscience of memory (including actor–critic learning), and interpretability of AI models.</p>
+</main>
+
+<script>{
+const W=[
+["What is a model? Course setup","Marr's three levels; PDP framing; setting up Antigravity; reading Python and directing its agent","Hello pipeline: load an image, return mean luminance and contrast"],
+["From ions to units","Ion, synapse and neuron simulations; Hodgkin–Huxley and why most models simplify it; leaky integrate-and-fire; from spikes to PDP rate units","Given an input current, return a firing rate; scored on matching target rates"],
+["Photoreceptors and light adaptation","Phototransduction as a gain control; Weber's law; the course retina model","Adaptation: image sequences in, adapted photoreceptor responses out"],
+["Centre–surround and ON/OFF channels","Difference of Gaussians; ON and OFF ganglion cells","Retinal encoder: image in, ganglion-cell responses out"],
+["Orientation and V1","LGN relay; Gabor filters; simple and complex cells","Orientation detector: image in, orientation map out"],
+["Contours","Contour integration; association fields; divisive normalization","Contour detector: image in, contour map out"],
+["Colour","Cone fundamentals; opponent channels","Colour processor: image in, opponent-channel maps out"],
+["Learning","Hebbian learning, the perceptron, backpropagation (PDP)","Train a small classifier on the class's retina and V1 features"],
+["Pooling models","Ensembles, voting, cross-validation, model comparison (AIC/BIC)","Combine classmates' week 5–8 models and beat the best single one"],
+["Recurrence and dynamics","Attractor networks; excitatory–inhibitory (Wilson–Cowan) networks","Build an E–I circuit that oscillates at a requested frequency"],
+["Alpha oscillations","Alpha as pulsed inhibition and gating; rhythmic sampling of vision","Alpha gate: modulate the pipeline's gain by alpha phase and power"],
+["Attention","Saliency maps (Itti–Koch); the normalization model of attention","Saliency: image in, priority map out; scored on predicting fixations"],
+["Alpha-gated attention","Alpha lateralization and attentional selection; a short reward signal for what to process","Combine the alpha gate and priority map to boost attended regions"],
+["The integrated system","Assembling the pooled class models; robot head demo","Final project presentations and live demo"]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('sched').innerHTML=W.map((w,i)=>`<tr><td>${i+1}</td><td><a href="#week-${i+1}">${esc(w[0])}</a></td><td>${esc(w[2])}</td></tr>`).join('');
+document.getElementById('weekly').innerHTML=W.map((w,i)=>`<section class="week" id="week-${i+1}"><h3>Week ${i+1}: ${esc(w[0])}</h3><dl><dt>Models and readings</dt><dd>${esc(w[1])}</dd><dt>Lab challenge</dt><dd>${esc(w[2])}</dd><dt>Materials</dt><dd>Slides, starter code and data to be posted</dd></dl><p class="top"><a href="#schedule">Back to schedule</a></p></section>`).join('');
+}</script>
